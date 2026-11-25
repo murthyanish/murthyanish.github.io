@@ -14,13 +14,13 @@ window.PORTFOLIO = {
     name: "Anish Murthy",
     role: "Graphics & engine programmer",
     intro:
-      "I build renderers, engine systems and the games that run on them — currently a real-time Vulkan path tracer and LaurelEye, an ECS-based C++ engine.",
+      "I build renderers, engine systems and the games that run on them — currently working on a real-time Vulkan path tracer and LaurelEye, an ECS-based C++ engine.",
     location: "Redmond, WA",
     email: "anish.murthy.dev@gmail.com",
     resume: "assets/Anish_Murthy_Resume.pdf",
     links: [
-      // { label: "GitHub", url: "https://github.com/your-handle" },
-      // { label: "LinkedIn", url: "https://www.linkedin.com/in/your-handle" },
+      { label: "GitHub", url: "https://github.com/murthyanish" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/murthy-anish" },
     ],
     about: [
       "I'm a graphics and engine programmer with an M.S. in Computer Science from DigiPen Institute of Technology (2026). Most of my time goes into rendering — rasterized PBR pipelines, path tracing, GPU resource management — and the engine architecture around it.",
@@ -41,7 +41,7 @@ window.PORTFOLIO = {
       repo: "",
       hero: { type: "video", src: "assets/vulkan/hero.mp4", poster: "assets/vulkan/hero.jpg", caption: "Path tracer overview" },
       summary:
-        "The renderer runs two paths over the same scene: a PBR scanline rasterizer for fast previews and a path tracer that resolves full light transport, converging over frames through accumulation with history tracking.",
+        "The renderer runs a path tracer that resolves full light transport, converging over frames through accumulation with history tracking.",
       features: [
         {
           id: "path-tracing",
