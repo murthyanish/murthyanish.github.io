@@ -46,14 +46,15 @@ window.PORTFOLIO = {
         {
           id: "path-tracing",
           title: "Explicit light-transport path tracing",
-          summary: "Physically based path tracing that solves light transport explicitly rather than approximating it.",
+          summary: "Physically based path tracing that uses Monte-Carlo estimation with explicit shadow rays.",
           details: [
-            "Describe how paths are generated, how lights are sampled, and how bounces terminate.",
-            "Mention the BRDF model and any importance sampling you implemented.",
+            "Light rays are generated from the eye towards pixels on screen with a randomly selected max bounce depth. At each bounce, an incoming ray is selected randomly using cosine weighting and accomodating for the specular properties of the surface.",
+            "Using Monte-Carlo estimation, I accumulate the effect of these random light rays on each pixel over many frames to give a final render of the scene.",
+            "At each bounce, I randomly choose to cast a shadow ray, which is a ray towards a randomly selected light source in the scene. This helps converge the final render faster, since we sample more relevant rays early."
           ],
           tags: ["Path tracing", "Monte Carlo", "PBR"],
           media: [
-            { type: "video", src: "assets/vulkan/path-tracing.mp4", poster: "assets/vulkan/path-tracing.jpg", caption: "Converging path-traced frame" },
+            { type: "video", src: "assets/vulkan/path-tracing.mp4", poster: "assets/vulkan/path-tracing.jpg", caption: "Converging path-traced frame", loop: true },
             { type: "image", src: "assets/vulkan/path-tracing-1.jpg", caption: "Indirect lighting" },
             { type: "image", src: "assets/vulkan/path-tracing-2.jpg", caption: "Soft shadows from area lights" },
           ],
@@ -63,13 +64,14 @@ window.PORTFOLIO = {
           title: "Custom ray generation, intersection & shading shaders",
           summary: "Hand-written ray generation, intersection and shading stages instead of relying on a library pipeline.",
           details: [
-            "Explain the shader stages and how data flows between them.",
-            "Call out any acceleration-structure or traversal work.",
+            "Ray generation shader: The camera ray, the Monte Carlo bounce loop, material lookup, light sampling, MIS weighting, reprojection and writing the buffers.",
+            "Closest-hit shader: It only reports where the ray hit,  returning instance and primitive index, barycentrics, position and distance. Material lookup and shading logic is in the raygen shader to keep this small.",
+            "Miss shader: Sets `payload.hit = false`.",
+            "Shadow rays reuse the same closest hit and miss shaders with `TerminateOnFirstHit` and `SkipClosestHit`, since we only care about it being able to reach the light."
           ],
           tags: ["Shaders", "Ray tracing"],
           media: [
             { type: "image", src: "assets/vulkan/shaders-1.jpg", caption: "Shader stage debug view" },
-            { type: "image", src: "assets/vulkan/shaders-2.jpg", caption: "Intersection visualization" },
           ],
         },
         {
@@ -77,14 +79,12 @@ window.PORTFOLIO = {
           title: "Temporal accumulation & history tracking",
           summary: "Samples accumulate across frames, with history tracking so the image converges when the camera is still and resets cleanly when it moves.",
           details: [
-            "Show a before/after: 1 sample per pixel vs. converged.",
-            "Note how history is invalidated on camera or scene changes.",
+            "Pixels accumulate ray info as long as the screen is still. This allows the image to eventually converge to a stable image.",
+            "History tracking allows the render to retain object color when the camera shifts instead of just invalidating the entire screen.",
           ],
           tags: ["Accumulation", "Temporal"],
           media: [
-            { type: "video", src: "assets/vulkan/accumulation.mp4", caption: "Accumulation converging", loop: true },
-            { type: "image", src: "assets/vulkan/accumulation-1spp.jpg", caption: "1 sample per pixel" },
-            { type: "image", src: "assets/vulkan/accumulation-converged.jpg", caption: "Converged" },
+            { type: "video", src: "assets/vulkan/accumulation.mp4", caption: "History tracking", loop: true },
           ],
         },
         {
@@ -110,7 +110,7 @@ window.PORTFOLIO = {
       repo: "",
       hero: { type: "video", src: "assets/laureleye/hero.mp4", poster: "assets/laureleye/hero.jpg", caption: "LaurelEye overview" },
       summary:
-        "LaurelEye is the engine behind Bounce Back and other team projects. I worked on rendering, scripting, core math, the framerate controller and simulation loop, entity VQS transforms, logging, FMOD integration and the build and deployment pipeline.",
+        "LaurelEye is the engine behind Bounce Back. I worked on rendering, scripting, core math, the framerate controller and simulation loop, entity VQS transforms, logging and the build and deployment pipeline.",
       features: [
         {
           id: "deferred",
