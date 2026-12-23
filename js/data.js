@@ -104,12 +104,12 @@ window.PORTFOLIO = {
       short: "Hawthorne",
       tagline: "A C++ and OpenGL engine with a deferred PBR renderer, built around a render graph that makes new passes easy to add.",
       period: "Aug 2024 – Mar 2025",
-      role: "Team of 4 · sole owner of rendering",
+      role: "Team of 4 · rendering, physics & core systems",
       stack: ["C++", "OpenGL", "GLSL", "Compute shaders"],
       repo: "",
       hero: { type: "video", src: "assets/hawthorne/hero.mp4", poster: "assets/hawthorne/hero.jpg", caption: "Hawthorne Engine overview" },
       summary:
-        "I was the sole owner of rendering on a four-person team. The parts I'm most proud of are the render graph and the shadow management system, which let me add effects such as ambient occlusion and soft shadows without refactoring the engine.",
+        "On a four-person team, I was the sole owner of rendering and also built the physics and core systems myself. The rendering parts I'm most proud of are the render graph and the shadow management system, which let me add effects such as ambient occlusion and soft shadows without refactoring the engine. The physics system and the VQS-based scene graph are the other highlights.",
       features: [
         {
           id: "render-graph",
@@ -173,17 +173,27 @@ window.PORTFOLIO = {
           ],
         },
         {
-          id: "core",
-          title: "Physics & core systems",
-          summary: "The engine foundation, including rigid-body physics that simulates more than 100 dynamic objects in real time.",
+          id: "physics",
+          title: "Rigid-body physics",
+          summary: "A custom 3D physics system I wrote from scratch, simulating more than 100 dynamic objects in real time.",
           details: [
-            "Sphere, AABB and OBB collision detection and response, with a semi-implicit Euler integrator",
-            "ECS and a scene graph with parent-child transform propagation",
-            "Framerate controller with a fixed timestep that decouples physics from rendering",
-            "Core math library and VQS transforms",
+            "Collision detection and response for spheres, AABBs and OBBs. Mesh colliders are not supported.",
+            "Semi-implicit Euler integration, with static objects excluded from pairwise checks.",
+            "A fixed timestep decouples physics from rendering.",
           ],
-          tags: ["ECS", "Physics", "Math"],
+          tags: ["Physics", "Collision", "OBB"],
           media: [{ type: "video", src: "assets/hawthorne/physics.mp4", poster: "assets/hawthorne/physics.jpg", caption: "Rigid-body collisions", loop: true }],
+        },
+        {
+          id: "scene-graph",
+          title: "Scene graph & VQS transforms",
+          summary: "A scene graph with full node trees, where every transform is stored as a VQS: a vector, a quaternion and a scale.",
+          details: [
+            "Parent transforms propagate down the tree to their children.",
+            "It sits on the ECS and core math library I built for Hawthorne, which were later reused in LaurelEye.",
+          ],
+          tags: ["Scene graph", "VQS", "ECS", "Math"],
+          media: [{ type: "video", src: "assets/hawthorne/scene-graph.mp4", poster: "assets/hawthorne/scene-graph.jpg", caption: "Parent and child nodes moving together", loop: true }],
         },
         {
           id: "dither",
