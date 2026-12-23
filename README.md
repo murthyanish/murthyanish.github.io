@@ -8,10 +8,8 @@ Everything lives in `js/data.js`:
 - `engines` — each engine has a hero video and a list of `features`; each feature has a title, summary, bullet details, tags and media (first item is shown large, the rest as thumbnails)
 - `games` — cover, trailer, summary, "What I built" list, screenshots, links
 
-Delete the two `sample: true` game entries once your real ones are in.
-
 ## Media
-Drop files into `assets/` at the paths listed in `data.js`. Until a file exists, the site shows a placeholder tile with the expected path.
+Drop files into `assets/` at the paths listed in `data.js`. Until a file exists, the site hides it, and it appears once the file is there.
 - Videos: H.264 `.mp4`, ideally under ~30 MB. For long trailers, use `{ youtube: "VIDEO_ID" }` instead.
 - Short feature clips: add `loop: true` to autoplay muted on loop (a lighter alternative to GIFs).
 - Images: `.jpg`/`.webp`, around 1920px wide for heroes, 1280px for screenshots.
