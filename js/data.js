@@ -138,7 +138,7 @@ window.PORTFOLIO = {
         {
           id: "deferred",
           title: "Deferred PBR with 1,000+ lights",
-          summary: "A deferred renderer with physically based shading, that runs at 40–50 FPS with more than 1,000 point lights and 1,000 objects, with shadows turned off.",
+          summary: "A deferred renderer with physically based shading that runs at 40–50 FPS with more than 1,000 point lights and 1,000 objects, with shadows turned off.",
           details: [
             "Many-light test: 1,000 point lights placed in a cubic region with random colors and intensities. Each light's range was picked at random, from 0.1 to 1 times the region's side length.",
             "Full-effects test: one point light over 1,000+ bunny meshes with random positions, orientations and sizes, with IBL, ambient occlusion and soft shadows enabled.",
