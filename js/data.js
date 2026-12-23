@@ -5,8 +5,8 @@
     { type: "image", src: "assets/...jpg", caption: "..." }
     { type: "video", src: "assets/...mp4", poster: "assets/...jpg", caption: "...", loop: true }
     { youtube: "VIDEO_ID", caption: "..." }        // embeds YouTube instead of a local file
-  Any file that doesn't exist yet shows a placeholder tile with its expected path,
-  so you can drop files into /assets and they appear automatically.
+  Any file that doesn't exist yet is hidden on the page, so you can list media here
+  before you have it, then drop the files into /assets and they appear automatically.
   "loop: true" makes a short clip autoplay silently on loop (good for feature GIF-style clips).
 */
 window.PORTFOLIO = {
@@ -14,7 +14,7 @@ window.PORTFOLIO = {
     name: "Anish Murthy",
     role: "Graphics & engine programmer",
     intro:
-      "I build renderers, engine systems and the games that run on them — currently working on a real-time Vulkan path tracer and LaurelEye, an ECS-based C++ engine.",
+      "I build renderers, engine systems and the games that run on them. My recent work includes a real-time Vulkan path tracer and LaurelEye, an ECS-based C++ engine.",
     location: "Redmond, WA",
     email: "anish.murthy.dev@gmail.com",
     resume: "assets/Anish_Murthy_Resume.pdf",
@@ -39,7 +39,7 @@ window.PORTFOLIO = {
       role: "Solo",
       stack: ["C++", "Vulkan", "GLSL"],
       repo: "",
-      hero: { type: "video", src: "assets/vulkan/hero.mp4", poster: "assets/vulkan/hero.jpg", caption: "Path tracer overview" },
+      hero: { type: "video", src: "assets/vulkan/hero.mp4", poster: "assets/vulkan/hero.png", caption: "Path tracer overview" },
       summary:
         "The renderer runs a path tracer that resolves full light transport, converging over frames through accumulation with history tracking.",
       features: [
@@ -48,7 +48,7 @@ window.PORTFOLIO = {
           title: "Explicit light-transport path tracing",
           summary: "Physically based path tracing that uses Monte-Carlo estimation with explicit shadow rays.",
           details: [
-            "Light rays are generated from the eye towards pixels on screen with a randomly selected max bounce depth. At each bounce, an incoming ray is selected randomly using cosine weighting and accomodating for the specular properties of the surface.",
+            "Light rays are generated from the eye towards pixels on screen with a randomly selected max bounce depth. At each bounce, an incoming ray is selected randomly using cosine weighting and accommodating for the specular properties of the surface.",
             "Using Monte-Carlo estimation, I accumulate the effect of these random light rays on each pixel over many frames to give a final render of the scene.",
             "At each bounce, I randomly choose to cast a shadow ray, which is a ray towards a randomly selected light source in the scene. This helps converge the final render faster, since we sample more relevant rays early."
           ],
@@ -91,7 +91,6 @@ window.PORTFOLIO = {
           id: "raster",
           title: "PBR scanline rasterizer",
           summary: "A physically based rasterization path over the same scene, for real-time preview and side-by-side comparison with the path tracer.",
-          details: ["Compare the raster and path-traced results of the same scene."],
           tags: ["Rasterization", "PBR"],
           media: [
             { type: "image", src: "assets/vulkan/raster-vs-pt.jpg", caption: "Raster vs. path traced" },
@@ -116,10 +115,6 @@ window.PORTFOLIO = {
           id: "deferred",
           title: "Deferred PBR rendering",
           summary: "A deferred pipeline that writes surface data to a G-buffer and resolves physically based lighting in a separate pass.",
-          details: [
-            "Show the G-buffer targets (albedo, normals, material, depth) next to the final frame.",
-            "Mention light counts or frame times if you measured them.",
-          ],
           tags: ["Deferred", "PBR", "OpenGL"],
           media: [
             { type: "video", src: "assets/laureleye/deferred.mp4", poster: "assets/laureleye/deferred.jpg", caption: "Deferred lighting" },
@@ -131,7 +126,6 @@ window.PORTFOLIO = {
           id: "gpu-resources",
           title: "GPU resource abstractions",
           summary: "Engine-side wrappers for buffers, textures, shaders and render targets so gameplay and tools code never touch raw GL state.",
-          details: ["Add a short code snippet or diagram of the resource API."],
           tags: ["Architecture", "OpenGL"],
           media: [{ type: "image", src: "assets/laureleye/resources.jpg", caption: "Resource API" }],
         },
@@ -139,7 +133,6 @@ window.PORTFOLIO = {
           id: "profiling",
           title: "GPU profiling with RenderDoc & Nsight",
           summary: "Frame captures and GPU timing used to find and fix rendering bottlenecks.",
-          details: ["Show a capture and what you changed because of it."],
           tags: ["RenderDoc", "Nsight", "Performance"],
           media: [{ type: "image", src: "assets/laureleye/renderdoc.jpg", caption: "RenderDoc frame capture" }],
         },
@@ -191,45 +184,6 @@ window.PORTFOLIO = {
         { type: "image", src: "assets/games/bounce-back/2.jpg", caption: "Slow-motion aim" },
         { type: "image", src: "assets/games/bounce-back/3.jpg", caption: "Over-the-shoulder camera" },
         { type: "image", src: "assets/games/bounce-back/4.jpg", caption: "" },
-      ],
-      links: [],
-    },
-    {
-      id: "game-two",
-      sample: true,
-      title: "Second game",
-      tagline: "One line on what makes this game interesting to play.",
-      period: "2025",
-      role: "Your role",
-      team: "Team of 6",
-      engine: "Engine name",
-      video: { type: "video", src: "assets/games/game-two/trailer.mp4", poster: "assets/games/game-two/cover.jpg" },
-      cover: "assets/games/game-two/cover.jpg",
-      summary: "Two or three sentences on the game and its hook.",
-      contributions: ["What you built", "Another system you owned"],
-      images: [
-        { type: "image", src: "assets/games/game-two/1.jpg" },
-        { type: "image", src: "assets/games/game-two/2.jpg" },
-        { type: "image", src: "assets/games/game-two/3.jpg" },
-      ],
-      links: [],
-    },
-    {
-      id: "game-three",
-      sample: true,
-      title: "Third game",
-      tagline: "One line on what makes this game interesting to play.",
-      period: "2024",
-      role: "Your role",
-      team: "Team of 4",
-      engine: "Engine name",
-      video: { type: "video", src: "assets/games/game-three/trailer.mp4", poster: "assets/games/game-three/cover.jpg" },
-      cover: "assets/games/game-three/cover.jpg",
-      summary: "Two or three sentences on the game and its hook.",
-      contributions: ["What you built", "Another system you owned"],
-      images: [
-        { type: "image", src: "assets/games/game-three/1.jpg" },
-        { type: "image", src: "assets/games/game-three/2.jpg" },
       ],
       links: [],
     },
