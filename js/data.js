@@ -99,6 +99,85 @@ window.PORTFOLIO = {
       ],
     },
     {
+      id: "hawthorne",
+      name: "Hawthorne Engine",
+      short: "Hawthorne",
+      tagline: "A C++ and OpenGL engine built around a deferred PBR renderer that handles 1,000 visible lights, with moment shadow maps, SSAO and image-based lighting.",
+      period: "Aug 2024 – Mar 2025",
+      role: "Designer / programmer",
+      stack: ["C++", "OpenGL", "GLSL", "Compute shaders"],
+      repo: "",
+      hero: { type: "video", src: "assets/hawthorne/hero.mp4", poster: "assets/hawthorne/hero.jpg", caption: "Hawthorne Engine overview" },
+      summary:
+        "I designed and built Hawthorne's base systems solo and worked on its multi-pass renderer. The ECS, scene graph, fixed-timestep loop and math library were later reused in LaurelEye.",
+      features: [
+        {
+          id: "deferred",
+          title: "Deferred PBR with 1,000 lights",
+          summary: "A deferred renderer with physically based shading that sustains 35–40 FPS with 1,000 visible lights.",
+          details: [
+            "GPU data is organized by update frequency, so per-frame camera and animation buffers stay separate from static data.",
+            "Buffer layouts follow std140 and std430 alignment rules.",
+          ],
+          tags: ["Deferred", "PBR", "OpenGL"],
+          media: [
+            { type: "video", src: "assets/hawthorne/lights.mp4", poster: "assets/hawthorne/lights.jpg", caption: "1,000 visible lights", loop: true },
+            { type: "image", src: "assets/hawthorne/gbuffer.jpg", caption: "G-buffer breakdown" },
+          ],
+        },
+        {
+          id: "shadows",
+          title: "Moment shadow maps",
+          summary: "Point-light shadows using moment shadow maps, softened by a Gaussian blur that runs in a compute shader.",
+          tags: ["Shadows", "Compute"],
+          media: [
+            { type: "video", src: "assets/hawthorne/shadows.mp4", poster: "assets/hawthorne/shadows.jpg", caption: "Soft shadows from a moving point light", loop: true },
+            { type: "image", src: "assets/hawthorne/shadows-compare.jpg", caption: "Without blur vs. with blur" },
+          ],
+        },
+        {
+          id: "ssao",
+          title: "Screen-space ambient occlusion",
+          summary: "SSAO smoothed by a bilateral blur in a compute shader, which removes noise while keeping edges sharp.",
+          tags: ["SSAO", "Compute"],
+          media: [
+            { type: "image", src: "assets/hawthorne/ssao-compare.jpg", caption: "SSAO off vs. on" },
+            { type: "image", src: "assets/hawthorne/ssao-buffer.jpg", caption: "Occlusion buffer" },
+          ],
+        },
+        {
+          id: "ibl",
+          title: "Image-based lighting, reflections & HDR",
+          summary: "Environment lighting and reflections, resolved through HDR tone mapping.",
+          tags: ["IBL", "Reflections", "HDR"],
+          media: [
+            { type: "image", src: "assets/hawthorne/ibl.jpg", caption: "Materials under image-based lighting" },
+            { type: "image", src: "assets/hawthorne/reflections.jpg", caption: "Reflections" },
+          ],
+        },
+        {
+          id: "render-graph",
+          title: "Scene-configurable render graph",
+          summary: "Each scene composes its own passes in C++, from UI-only passes for menus to the full deferred pipeline for gameplay.",
+          tags: ["Architecture", "Render graph"],
+          media: [{ type: "image", src: "assets/hawthorne/render-graph.jpg", caption: "Pass order in a frame capture" }],
+        },
+        {
+          id: "core",
+          title: "Physics & core systems",
+          summary: "The engine foundation, including rigid-body physics that simulates more than 100 dynamic objects in real time.",
+          details: [
+            "Sphere, AABB and OBB collision detection and response, with a semi-implicit Euler integrator",
+            "ECS and a scene graph with parent-child transform propagation",
+            "Framerate controller with a fixed timestep that decouples physics from rendering",
+            "Core math library and VQS transforms",
+          ],
+          tags: ["ECS", "Physics", "Math"],
+          media: [{ type: "video", src: "assets/hawthorne/physics.mp4", poster: "assets/hawthorne/physics.jpg", caption: "Rigid-body collisions", loop: true }],
+        },
+      ],
+    },
+    {
       id: "laureleye",
       name: "LaurelEye Engine",
       short: "LaurelEye",
