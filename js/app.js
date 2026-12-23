@@ -9,14 +9,18 @@ function media(m, cls = '') {
   if (!m) return '';
   const h = `style="--h:${hue(m.src || m.youtube)}"`;
   if (m.youtube) return `<div class="m yt ${cls}" ${h}><iframe src="https://www.youtube-nocookie.com/embed/${esc(m.youtube)}" title="${esc(m.caption)}" allowfullscreen loading="lazy"></iframe></div>`;
-  if (m.type === 'video') return `<div class="m missing ${cls}" ${h} data-src="${esc(m.src)}"><video src="${esc(m.src)}" ${m.poster ? `poster="${esc(m.poster)}"` : ''} playsinline preload="metadata" ${m.loop ? 'muted loop autoplay' : 'controls'}></video></div>`;
-  return `<div class="m missing ${cls}" ${h} data-src="${esc(m.src)}"><img src="${esc(m.src)}" alt="${esc(m.caption)}" loading="lazy" data-zoom data-cap="${esc(m.caption)}"></div>`;
+  if (m.type === 'video') return `<div class="m missing ${cls}" ${h}><video src="${esc(m.src)}" ${m.poster ? `poster="${esc(m.poster)}"` : ''} playsinline preload="metadata" ${m.loop ? 'muted loop autoplay' : 'controls'}></video></div>`;
+  return `<div class="m missing ${cls}" ${h}><img src="${esc(m.src)}" alt="${esc(m.caption)}" loading="lazy" data-zoom data-cap="${esc(m.caption)}"></div>`;
 }
 const fig = m => `<figure>${media(m)}${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ''}</figure>`;
-// Missing files become labelled placeholder tiles showing the expected path.
 const ok = e => { const t = e.target; if (t.tagName === 'IMG' || t.tagName === 'VIDEO') t.closest('.m')?.classList.remove('missing'); };
 document.addEventListener('load', ok, true);
 document.addEventListener('loadeddata', ok, true);
+// Media whose file doesn't exist yet is removed; style.css collapses any container left empty.
+document.addEventListener('error', e => {
+  const t = e.target, m = (t.tagName === 'IMG' || t.tagName === 'VIDEO') && t.closest('.m');
+  if (m) (m.closest('figure') || m).remove();
+}, true);
 const chips = a => `<div class="chips">${(a || []).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>`;
 
 /* ---------- views ---------- */
@@ -53,7 +57,6 @@ function home() {
         ${media({ type: 'image', src: g.cover, caption: g.title })}
         <div class="meta"><span>${esc(g.period)}</span><span>${esc(g.role)}</span>${g.engine ? `<span>${esc(g.engine)}</span>` : ''}</div>
         <h3>${esc(g.title)}</h3><p>${esc(g.tagline)}</p>
-        ${g.sample ? '<span class="sample">Sample entry — replace in js/data.js</span>' : ''}
       </a>`).join('')}
     </div>
   </div></section>
@@ -107,8 +110,7 @@ function game(g) {
   return `
   <section class="band"><div class="wrap">
     <a class="back" href="#games">← All games</a>
-    <div class="dhead"><h1>${esc(g.title)}</h1><p class="tag">${esc(g.tagline)}</p>
-      ${g.sample ? '<span class="sample">Sample entry — replace in js/data.js</span>' : ''}</div>
+    <div class="dhead"><h1>${esc(g.title)}</h1><p class="tag">${esc(g.tagline)}</p></div>
     ${media(g.video, 'dhero')}
     <div class="gdet">
       <div>
@@ -119,7 +121,7 @@ function game(g) {
         ${(g.links || []).map(l => `<div><dt>Link</dt><dd><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></dd></div>`).join('')}
       </dl>
     </div>
-    ${g.images?.length ? `<h2 style="font-size:28px;margin-bottom:20px">Screenshots</h2><div class="gallery" data-group>${g.images.map(fig).join('')}</div>` : ''}
+    ${g.images?.length ? `<section class="shots"><h2 style="font-size:28px;margin-bottom:20px">Screenshots</h2><div class="gallery" data-group>${g.images.map(fig).join('')}</div></section>` : ''}
     ${pn(D.games, g, 'game')}
   </div></section>`;
 }
