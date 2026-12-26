@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article class="post">
+  <a class="back" href="/blog/">← All posts</a>
+  <h1>{{ page.title | escape }}</h1>
+  <time class="mono dim" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+  <div class="post-body">
+{{ content }}
+  </div>
+</article>
