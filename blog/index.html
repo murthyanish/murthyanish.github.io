@@ -1,0 +1,12 @@
+---
+layout: default
+title: Blog
+---
+<h1>Blog</h1>
+{% if site.posts.size > 0 %}
+<ul class="post-list">
+{% for post in site.posts %}  <li><a href="{{ post.url }}"><span>{{ post.title | escape }}</span><time class="mono dim" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time></a></li>
+{% endfor %}</ul>
+{% else %}
+<p class="dim post-none">No posts yet.</p>
+{% endif %}

@@ -1,0 +1,34 @@
+/* Blog list and posts. Colours and type come from style.css. */
+body{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+main .wrap{max-width:760px}
+
+.post-list{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--line)}
+.post-list a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.post-list a>span{font-family:var(--head);font-weight:700;font-size:20px}
+.post-list a:hover>span{color:var(--acc)}
+.post-none{margin-top:32px}
+
+.post h1{font-size:clamp(32px,5vw,52px);margin-bottom:16px}
+.post-body{margin-top:40px;font-size:17px;line-height:1.7;overflow-wrap:break-word}
+.post-body>*{margin:0 0 1.2em}
+.post-body p{max-width:none}
+.post-body h2{font-size:30px;margin-top:1.8em}
+.post-body h3{font-size:22px;margin-top:1.6em}
+.post-body a{color:var(--blue)}
+.post-body li{margin:.3em 0}
+.post-body img,.post-body video{height:auto;border-radius:var(--r)}
+.post-body blockquote{padding-left:20px;border-left:3px solid var(--acc);color:var(--dim)}
+.post-body hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+.post-body table{display:block;overflow-x:auto;border-collapse:collapse}
+.post-body th,.post-body td{padding:8px 14px;border:1px solid var(--line);text-align:left}
+.post-body code{font-family:var(--mono);font-size:.88em;background:var(--bg3);padding:2px 5px;border-radius:4px}
+.post-body pre{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:16px;overflow-x:auto;line-height:1.55;margin:0}
+.post-body pre code{background:none;padding:0}
+.post-body .footnotes{font-size:15px;color:var(--dim)}
+
+/* code colours: comments, keywords and types, strings, numbers */
+.highlight .c,.highlight .c1,.highlight .cm{color:var(--dim)}
+.highlight .k,.highlight .kt,.highlight .kd,.highlight .kr,.highlight .kc,.highlight .cp,.highlight .cpf{color:var(--blue)}
+.highlight .s,.highlight .s1,.highlight .s2,.highlight .sc,.highlight .se{color:#9fd49a}
+.highlight .m,.highlight .mi,.highlight .mf,.highlight .mh{color:var(--acc)}
