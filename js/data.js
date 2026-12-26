@@ -99,6 +99,112 @@ window.PORTFOLIO = {
       ],
     },
     {
+      id: "hawthorne",
+      name: "Hawthorne Engine",
+      short: "Hawthorne",
+      tagline: "A C++ and OpenGL engine with a deferred PBR renderer, built around a render graph that makes new passes easy to add.",
+      period: "Aug 2024 – Mar 2025",
+      role: "Team of 4 · rendering, physics & core systems",
+      stack: ["C++", "OpenGL", "GLSL", "Compute shaders"],
+      repo: "",
+      hero: { type: "video", src: "assets/hawthorne/hero.mp4", poster: "assets/hawthorne/hero.jpg", caption: "Hawthorne Engine overview" },
+      summary:
+        "On a four-person team, I was the sole owner of rendering and also built the physics and core systems myself. The rendering parts I'm most proud of are the render graph and the shadow management system, which let me add effects such as ambient occlusion and soft shadows without refactoring the engine. The physics system and the VQS-based scene graph are the other highlights.",
+      features: [
+        {
+          id: "render-graph",
+          title: "Scene-configurable render graph",
+          summary: "A standard way to declare and add render passes of different types, so new techniques slot in without changes to the rest of the engine.",
+          details: [
+            "Each scene composes its own passes in C++, from UI-only passes for menus to the full deferred pipeline for gameplay.",
+            "Ambient occlusion and soft shadows were both added as passes on top of this system.",
+          ],
+          tags: ["Architecture", "Render graph"],
+          media: [{ type: "image", src: "assets/hawthorne/render-graph.jpg", caption: "Pass order in a frame capture" }],
+        },
+        {
+          id: "shadows",
+          title: "Soft shadows with moment shadow maps",
+          summary: "A shadow management system that renders moment shadow maps for point lights and softens them with a Gaussian blur in a compute shader.",
+          details: [
+            "Shadows are cast downwards only, not in all directions around the light. I scoped it this way because the scene I built it for had a single point light overhead.",
+          ],
+          tags: ["Shadows", "Compute"],
+          media: [
+            { type: "video", src: "assets/hawthorne/shadows.mp4", poster: "assets/hawthorne/shadows.jpg", caption: "Soft shadows from an overhead point light", loop: true },
+            { type: "image", src: "assets/hawthorne/shadows-compare.jpg", caption: "Without blur vs. with blur" },
+          ],
+        },
+        {
+          id: "deferred",
+          title: "Deferred PBR with 1,000+ lights",
+          summary: "A deferred renderer with physically based shading that runs at 40–50 FPS with more than 1,000 point lights and 1,000 objects, with shadows turned off.",
+          details: [
+            "Many-light test: 1,000 point lights placed in a cubic region with random colors and intensities. Each light's range was picked at random, from 0.1 to 1 times the region's side length.",
+            "Full-effects test: one point light over 1,000+ bunny meshes with random positions, orientations and sizes, with IBL, ambient occlusion and soft shadows enabled.",
+            "Both tests ran at 40–50 FPS at 720p on an RTX 4080 laptop GPU.",
+            "GPU data is organized by update frequency, so per-frame camera and animation buffers stay separate from static data.",
+          ],
+          tags: ["Deferred", "PBR", "OpenGL"],
+          media: [
+            { type: "video", src: "assets/hawthorne/lights.mp4", poster: "assets/hawthorne/lights.jpg", caption: "1,000 point lights, shadows off", loop: true },
+            { type: "image", src: "assets/hawthorne/bunnies.jpg", caption: "1,000 bunnies with IBL, AO and soft shadows" },
+            { type: "image", src: "assets/hawthorne/gbuffer.jpg", caption: "G-buffer breakdown" },
+          ],
+        },
+        {
+          id: "ssao",
+          title: "Screen-space ambient occlusion",
+          summary: "SSAO smoothed by a bilateral blur in a compute shader, which removes noise while keeping edges sharp.",
+          tags: ["SSAO", "Compute"],
+          media: [
+            { type: "image", src: "assets/hawthorne/ssao-compare.jpg", caption: "SSAO off vs. on" },
+            { type: "image", src: "assets/hawthorne/ssao-buffer.jpg", caption: "Occlusion buffer" },
+          ],
+        },
+        {
+          id: "ibl",
+          title: "Image-based lighting, reflections & HDR",
+          summary: "Environment lighting and reflections, resolved through HDR tone mapping.",
+          tags: ["IBL", "Reflections", "HDR"],
+          media: [
+            { type: "image", src: "assets/hawthorne/ibl.jpg", caption: "Materials under image-based lighting" },
+            { type: "image", src: "assets/hawthorne/reflections.jpg", caption: "Reflections" },
+          ],
+        },
+        {
+          id: "physics",
+          title: "Rigid-body physics",
+          summary: "A custom 3D physics system I wrote from scratch, simulating more than 100 dynamic objects in real time.",
+          details: [
+            "Collision detection and response for spheres, AABBs and OBBs. Mesh colliders are not supported.",
+            "Semi-implicit Euler integration, with static objects excluded from pairwise checks.",
+            "A fixed timestep decouples physics from rendering.",
+          ],
+          tags: ["Physics", "Collision", "OBB"],
+          media: [{ type: "video", src: "assets/hawthorne/physics.mp4", poster: "assets/hawthorne/physics.jpg", caption: "Rigid-body collisions", loop: true }],
+        },
+        {
+          id: "scene-graph",
+          title: "Scene graph & VQS transforms",
+          summary: "A scene graph with full node trees, where every transform is stored as a VQS: a vector, a quaternion and a scale.",
+          details: [
+            "Parent transforms propagate down the tree to their children.",
+            "It sits on the ECS and core math library I built for Hawthorne, which were later reused in LaurelEye.",
+          ],
+          tags: ["Scene graph", "VQS", "ECS", "Math"],
+          media: [{ type: "video", src: "assets/hawthorne/scene-graph.mp4", poster: "assets/hawthorne/scene-graph.jpg", caption: "Parent and child nodes moving together", loop: true }],
+        },
+        {
+          id: "dither",
+          title: "Obra Dinn-style dithering",
+          summary: "A standalone shader project, separate from the engine, that recreates the 1-bit dithered look of Return of the Obra Dinn.",
+          tags: ["Dithering", "GLSL"],
+          media: [{ type: "video", src: "assets/hawthorne/dither.mp4", poster: "assets/hawthorne/dither.jpg", caption: "1-bit dithering", loop: true }],
+        },
+      ],
+    },
+    {
       id: "laureleye",
       name: "LaurelEye Engine",
       short: "LaurelEye",
